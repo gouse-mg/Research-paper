@@ -1,0 +1,82 @@
+Approach 1: CNN+LSTM
+
+Archutecture:
+Fig(3)
+in the architecture the CNN blocks are followed by a Elu activation function such 3 block are used, followed by Max Pooling layer.The size of Feauture extraction layer of CNN is 9X9 and for max pooling kernel size is 3X3,max pooling is essential to reduce the dimension of the layer as increase dimension would cause more context to capture for LSTM where they struggle.now the resultant feauture maps of the CNN blocks ,two ways to reshape one is across spatial dimension where each feauture map is flatten to 1D embedding,across depth would be each pixel map would be a embedding,as the CNN already worked across spatial dimensions in this paper they have used the reshaping across the depth dimensions.
+
+Algorithm:
+input <--- image(8,8,N)
+Conv_block = {CNN(kernel_size,bias = True)*k}
+for block in Conv_block:
+	x = block()
+x = x.transpose(1,2)
+Lstm_unit = LSTM(hidden_dim = x.shape(1))
+for x_i in x:
+	x_i = x
+x = x_i + skip(x)
+
+x = SoftMax(x)
+
+
+Results:
+Number of neurons   512
+Optimization Algorthm :Adam
+Window size:200
+ Depth:3
+ Epoch:2
+Dropout rate:0.3
+ Batch size:64
+ Loss:0.0014
+ 
+Max
+ Acc(%): 99.98
+
+ Min
+ Acc(%):99.90
+
+ Average
+ Acc(%) :99.91
+
+Precision(%) :99.88
+Recall (%):99.89
+ F1-score(%):99.87
+
+
+Strength:
+1. Better for small datasets
+
+LSTMs generalize well when training data is limited.
+Attention models (especially Transformers) need large corpora to avoid overfitting because:
+
+they have more parameters,
+
+they do not impose sequential inductive bias,
+
+they rely heavily on token-token interactions.
+
+LSTMs inject sequence order and temporal bias by design, so they learn stable patterns with fewer examples.
+
+2. Lower computational cost (training + inference)
+
+LSTMs scale linearly with sequence length (O(n)), while attention scales quadratically (O(n²)).
+That makes LSTMs:
+
+cheaper to train,
+
+cheaper to run on-device,
+
+better for resource-constrained environments (mobile, IoT, embedded systems).
+
+For short sequences, the gap is small, but for long sequences, LSTMs remain computationally lighter.
+
+3. Implicit temporal modeling without needing positional encoding
+
+Transformers need explicit positional encodings because they do not naturally understand sequence order.
+LSTMs inherently encode temporal order and dependencies through recurrent gating.
+This bias helps when:
+
+data has strong sequential/temporal structure,
+
+order matters more than content.
+
+

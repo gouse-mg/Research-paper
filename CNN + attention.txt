@@ -1,0 +1,28 @@
+CNN + attention
+
+Fig(4)
+Fig(5)
+in different archutectures such Unet And DIffusion proves that Resnet Block + attention works better so the authors didn't change it The Conv block involves the 3X3 conv with Batch Norm to avoid gradient explosion as the dataset has 25 classes common for gradient to explode.The Relu activation used with the skip connection as model becomes more complex it would loose the lower of info which is close to input.now the resultant feauture maps of the CNN blocks ,two ways to reshape one is across spatial dimension where each feauture map is flatten to 1D embedding,across depth would be each pixel map would be a embedding,as the CNN already worked across spatial dimensions in this paper they have used the reshaping across the depth dimensions now these embedding go through a multihead attention block followed by a feed forward linear layer
+
+
+Algorithm:
+input <--- image(8,8,N)
+Resnet_block = {CNN(3X3)+Batch_norm+feed_forwad+attention+feed_forwatd}
+Blocks = {Reset_block+feed_forward}*N
+for block in Blocks:
+	skip = x
+	x = Block(x)
+	x = x+ CNN(skip)
+B,dim = x.shape
+x = x[:,:,-1]
+x = x.reshape(B,dim)
+x = SoftMax(x)
+
+Results:
+Accuracy: 0.98
+Precesion:0.97
+Recall:0.98
+F1-score:0.97
+
+
+

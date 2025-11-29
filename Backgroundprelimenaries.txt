@@ -1,0 +1,57 @@
+Background/prelimenaries:
+
+Bag of Word:
+
+The bag of words involves the count of the total no. of times a word t is appearing in a document d. f(t,d) = count(t) in d. This method doesn't capture any kind of structural information from the document. Much simpler way to understand a document.
+
+TF-IDF:
+It is a statistical method to evaluate the importance of word t in document d. It follows a weighted approach that gives more nuances to the data.
+TF-IDF(t,d) = t*f(t,d)*idf(t)
+f(t,d) = count(t) in document d
+idf(t) = log(N/df(t))
+df(t) = number of documents d that has at least one occurrence of t in them
+
+
+One-Hot Encoding:
+counting the total no of unique tokens present across the N documents, assign index to every unique token. for a token t with index ti ,the input vector (ei)j = 1[i=j] for ti
+
+Attention mechanism:
+an algorithm that effectively captures how presence of a vector or token influence another vector or token. take an example of a sentence "blue cat on mat" this sentence would be converted to the tokens such as {blue,cat,on,mat} a vector reprentation of this tokens is fetched and these raw features vector goes series of operation called as attention mechanism, we expect the resultant vectors to transform the raw tokens into something like {blue,blue_cat_on_mat,on,mat_has_blue_cat}. the same idead can be extended to images where each embeddings is patch of image across its depth,mathematically a single attention head can be defined by 
+Attention(Q,K,V) = SoftMax((Q.K^T))/((dk)^0.5))
+
+LSTM:
+al modified version of RNN(Recurrent Neural Networks) while transformers perform the operation by taking the whole batch and processing it parallely,RNN does the same job by doing it processing one token at time and using some part of the processed information from that token to process the further tokens,imagine RNN unit sliding across the tokens to process
+
+Formulae 1(use latex to write)
+
+
+Methedology:
+A substring of length n would be extracted and 8 n grams would be formed such as ith n gram would be i-1th token shifted to right.each Now BOW and TF-IDF would be applied to each of the n gram converting them into the x dimensional embeddings each n gram would form a row in the filter. for every substring that we extract there would be one Feauture map for that
+The BOW vector and the TF-IDF vectors are concatenated. Bag of Words provides the simpler approach while the TF-IDF uses more robust approach includes weights scaling 
+
+
+Fig (1) 
+Algorithm:
+Grams<-[]
+for i:0->len(doc)
+	gram = doc(i,i+gram_len)
+	Grams.append(gram)
+for each gram get the 8 grams
+for each 8 grams get BOW,TF-IDF,One Hot to get the row in a filter
+the resultant filter:(8,8,N)
+op = model(ip)
+loss(op,label)
+loss.correct()
+
+Fig(2)
+
+
+
+
+
+
+
+
+
+
+Fig (2)
